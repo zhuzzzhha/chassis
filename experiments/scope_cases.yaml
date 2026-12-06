@@ -1,0 +1,23 @@
+dev:
+  - request_id: scope_dev_city
+    text: Легковушка подрезает эго справа на городской улице.
+    expected_status: valid
+  - request_id: scope_dev_highway
+    text: Легковушка подрезает эго справа на автомагистрали.
+    expected_status: unsupported_scenario
+  - request_id: scope_dev_clarify
+    text: Добавь сценарий на городской улице.
+    expected_status: needs_clarification
+test:
+  - request_id: scope_test_city
+    text: В городе грузовик перестраивается в полосу эго справа.
+    expected_status: valid
+  - request_id: scope_test_highway
+    text: На шоссе грузовик перестраивается в полосу эго справа.
+    expected_status: unsupported_scenario
+  - request_id: scope_test_fog
+    text: Главная сложность сценария — плотный туман.
+    expected_status: unsupported_scenario
+  - request_id: scope_test_clarify
+    text: Добавь ещё одного участника на перекрёстке.
+    expected_status: needs_clarification

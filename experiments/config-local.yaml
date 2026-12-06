@@ -1,0 +1,10 @@
+# Local experiment on Apple M4 with 16 GB of unified memory.
+ollama_url: http://127.0.0.1:11434
+interval_iou: 0.5
+llm:
+  model: qwen2.5:7b-instruct-q4_K_M
+  model_digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+  seed: 42
+  examples: 3
+  repairs: 2
+  timeout_seconds: 180
