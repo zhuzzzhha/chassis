@@ -1,0 +1,101 @@
+{
+  "run": {
+    "method": "baseline",
+    "split": "dev",
+    "config": {
+      "ollama_url": "http://127.0.0.1:11434",
+      "interval_iou": 0.5,
+      "llm": {
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "seed": 42,
+        "examples": 3,
+        "repairs": 2,
+        "timeout_seconds": 180
+      }
+    },
+    "data_sha256": {
+      "few_shot_pool": "acae52909a424d4cda3cd5e011d72679cee70380b5758dfe1cf8ce55db12fe4b",
+      "dev": "bf91ddd51c1eb3e8feba089153b4f0ee39f821cb8daae56a7e4351d9aca38edc",
+      "test": "9625549637cc8b8c41888af5ca12774d63273fb5d6ddb04f44a1a271d9215419"
+    },
+    "scope_sha256": "2c16e0f0bda98581b5ca379bfd9078f8f97d4e12037f5ae2a6d5a40b700fc77b",
+    "platform": "macOS-15.7.9-arm64-arm-64bit-Mach-O",
+    "python": "3.14.4"
+  },
+  "metrics": {
+    "requests": 11,
+    "corpus_requests": 8,
+    "status_counts": {
+      "valid": 8,
+      "unsupported_scenario": 2,
+      "needs_clarification": 1
+    },
+    "corpus_valid_rate": 0.875,
+    "schema_valid_rate_given_generation": 1.0,
+    "internally_consistent_rate_given_generation": 1.0,
+    "attributes": {
+      "overall": {
+        "reference": 53,
+        "predicted": 37,
+        "matched": 32,
+        "precision": 0.8648648648648649,
+        "recall": 0.6037735849056604,
+        "f1": 0.7111111111111111
+      },
+      "environment": {
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "actors": {
+        "reference": 11,
+        "predicted": 10,
+        "matched": 9,
+        "precision": 0.9,
+        "recall": 0.8181818181818182,
+        "f1": 0.8571428571428571
+      },
+      "maneuvers": {
+        "reference": 11,
+        "predicted": 9,
+        "matched": 8,
+        "precision": 0.8888888888888888,
+        "recall": 0.7272727272727273,
+        "f1": 0.8
+      },
+      "interactions": {
+        "reference": 31,
+        "predicted": 18,
+        "matched": 15,
+        "precision": 0.8333333333333334,
+        "recall": 0.4838709677419355,
+        "f1": 0.6122448979591837
+      }
+    },
+    "paraphrase_pairs": 1,
+    "paraphrase_agreement": 1.0,
+    "scope": {
+      "requests": 3,
+      "supported": 1,
+      "unsupported": 1,
+      "needs_clarification": 1,
+      "refusal_precision": 1.0,
+      "refusal_recall": 1.0,
+      "false_refusal_rate": 0.0,
+      "supported_valid_rate": 1.0,
+      "missed_refusals_with_valid_dsl": 0,
+      "clarification_recall": 1.0
+    },
+    "initially_invalid_llm_outputs": 0,
+    "repair_success_rate": null,
+    "mean_repairs_per_generated_request": null,
+    "latency_seconds": {
+      "median": 0.00024687498807907104,
+      "p95": 0.00782300002174452,
+      "llm_requests_median": null,
+      "first_generation_median": null
+    },
+    "generated_tokens": 0
+  }
+}

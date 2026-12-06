@@ -1,0 +1,10 @@
+# Target configuration for a host with sufficient GPU memory.
+ollama_url: http://127.0.0.1:11434
+interval_iou: 0.5
+llm:
+  model: qwen2.5:32b-instruct-q4_K_M
+  model_digest: 9f13ba1299afea09d9a956fc6a85becc99115a6d596fae201a5487a03bdc4368
+  seed: 42
+  examples: 3
+  repairs: 2
+  timeout_seconds: 180
