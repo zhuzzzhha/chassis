@@ -202,7 +202,8 @@ class ScenarioModel:
 
 
 class Ollama(ScenarioModel):
-    def __init__(self, base_url, settings):
+    def __init__(self, base_url, settings, *, deadline=None):
+        self.deadline = deadline
         self.base_url = base_url.rstrip("/")
         super().__init__(settings)
 
@@ -211,7 +212,13 @@ class Ollama(ScenarioModel):
         request = Request(
             self.base_url + "/api/" + route, data=data, headers={"Content-Type": "application/json"}
         )
-        with urlopen(request, timeout=self.settings["timeout_seconds"]) as response:
+        timeout = self.settings["timeout_seconds"]
+        if self.deadline is not None:
+            remaining = self.deadline - perf_counter()
+            if remaining <= 0:
+                raise TimeoutError("Inference deadline exceeded")
+            timeout = min(timeout, remaining)
+        with urlopen(request, timeout=timeout) as response:
             return json.load(response)
 
     def metadata(self):
