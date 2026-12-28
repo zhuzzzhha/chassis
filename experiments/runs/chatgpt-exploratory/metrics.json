@@ -1,0 +1,64 @@
+{
+  "method": "current-session exploratory",
+  "data_sha256": {
+    "few_shot_pool": "371839bb40e77e3235dcb37a96da840074b398e92de4c57005b35ff0f87f10e9",
+    "dev": "bf91ddd51c1eb3e8feba089153b4f0ee39f821cb8daae56a7e4351d9aca38edc",
+    "test": "ee89ed12c3417d69201763e4c5e6932db25ae171b35b01a73237ac6b9e459c5a"
+  },
+  "metrics": {
+    "requests": 7,
+    "corpus_requests": 7,
+    "status_counts": {
+      "invalid": 1,
+      "valid": 5,
+      "unsupported_scenario": 1
+    },
+    "corpus_valid_rate": 0.7142857142857143,
+    "schema_valid_rate_given_generation": 0.8333333333333334,
+    "internally_consistent_rate_given_generation": 0.8333333333333334,
+    "attributes": {
+      "overall": {
+        "reference": 61,
+        "predicted": 42,
+        "matched": 42,
+        "precision": 1.0,
+        "recall": 0.6885245901639344,
+        "f1": 0.8155339805825242
+      },
+      "environment": {
+        "reference": 1,
+        "predicted": 0,
+        "matched": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "actors": {
+        "reference": 16,
+        "predicted": 12,
+        "matched": 12,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "maneuvers": {
+        "reference": 10,
+        "predicted": 7,
+        "matched": 7,
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235294117647058
+      },
+      "interactions": {
+        "reference": 34,
+        "predicted": 23,
+        "matched": 23,
+        "precision": 1.0,
+        "recall": 0.6764705882352942,
+        "f1": 0.8070175438596491
+      }
+    },
+    "paraphrase_pairs": 1,
+    "paraphrase_agreement": 0.0
+  }
+}

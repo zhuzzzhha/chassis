@@ -1,0 +1,31 @@
+{
+  "req_007_a": {
+    "actors": [{"id":"ped","type":"pedestrian","maneuver":"cross_road","placement":{"anchor":"road","side":"right"}}],
+    "provenance":{"actors.ped.type":"Пешеход","actors.ped.maneuver":"через дорогу","actors.ped.placement.anchor":"через дорогу вне перехода","actors.ped.placement.side":"справа налево"}
+  },
+  "req_012_a": {
+    "actors":[{"id":"truck","type":"truck","role":"occluder"},{"id":"ped","type":"pedestrian","maneuver":"cross_road","placement":{"anchor":"actor","relation":"behind","reference_actor":"truck"},"trigger":{"type":"ttc_to_ego","value":[2,3]}}],
+    "provenance":{"actors.truck.type":"грузовика","actors.truck.role":"из-за грузовика","actors.ped.type":"Пешеход","actors.ped.placement.anchor":"из-за грузовика","actors.ped.placement.relation":"из-за грузовика","actors.ped.placement.reference_actor":"грузовика","actors.ped.trigger.type":"TTC до эго","actors.ped.trigger.value":"2–3 секунды"},
+    "assumptions":[{"field":"actors.ped.maneuver","reason":"Появление пешехода моделируется выходом на проезжую часть."}]
+  },
+  "req_012_b": {
+    "actors":[{"id":"truck","type":"truck","state":"parked","role":"occluder"},{"id":"ped","type":"pedestrian","maneuver":"cross_road","placement":{"anchor":"actor","relation":"behind","reference_actor":"truck"},"trigger":{"type":"ttc_to_ego","value":[2,3]}}],
+    "provenance":{"actors.truck.type":"грузовика","actors.truck.state":"припаркованного","actors.truck.role":"из-за припаркованного грузовика","actors.ped.type":"пешехода","actors.ped.placement.anchor":"из-за припаркованного грузовика","actors.ped.placement.relation":"из-за припаркованного грузовика","actors.ped.placement.reference_actor":"грузовика","actors.ped.trigger.type":"TTC","actors.ped.trigger.value":"2–3 с"},
+    "assumptions":[{"field":"actors.ped.maneuver","reason":"Выход пешехода моделируется выходом на проезжую часть."}]
+  },
+  "req_018_a": {
+    "actors":[{"id":"car","type":"car","maneuver":"lane_change","placement":{"anchor":"ego_lane","relation":"ahead_of_ego"},"trigger":{"type":"ego_approaches_actor","reference_actor":"ego"}}],
+    "provenance":{"actors.car.type":"автомобиль","actors.car.maneuver":"перестраивается влево","actors.car.placement.relation":"Эго догоняет","actors.car.trigger.type":"после сближения","actors.car.trigger.reference_actor":"Эго"},
+    "assumptions":[{"field":"actors.car.placement.anchor","reason":"Начальное положение в полосе эго принято из условия сближения."}]
+  },
+  "req_024_a": {
+    "actors":[{"id":"lead","type":"car","maneuver":"brake","placement":{"anchor":"ego_lane","relation":"ahead_of_ego"}},{"id":"follower","type":"car","maneuver":"follow","placement":{"anchor":"actor","relation":"behind","reference_actor":"lead"}}],
+    "provenance":{"actors.lead.type":"два автомобиля","actors.lead.maneuver":"резко тормозит","actors.lead.placement.relation":"Перед эго","actors.follower.type":"два автомобиля","actors.follower.maneuver":"следует за ним","actors.follower.placement.anchor":"за ним","actors.follower.placement.relation":"за ним","actors.follower.placement.reference_actor":"первый"},
+    "assumptions":[{"field":"actors.lead.placement.anchor","reason":"Движение перед эго представлено в его полосе."}]
+  },
+  "req_036_a": {
+    "actors":[{"id":"car","type":"car","maneuver":"turn_left","placement":{"anchor":"intersection","relation":"oncoming_approach"}},{"id":"ped","type":"pedestrian","maneuver":"cross_road","placement":{"anchor":"crosswalk","relation":"nearest_to_intersection"}}],
+    "provenance":{"actors.car.type":"автомобиль","actors.car.maneuver":"поворачивает налево","actors.car.placement.anchor":"На перекрёстке","actors.car.placement.relation":"встречный автомобиль","actors.ped.type":"пешеход","actors.ped.maneuver":"начинает переход","actors.ped.placement.anchor":"по зебре"},
+    "assumptions":[{"field":"actors.ped.placement.relation","reason":"Зебра относится к указанному перекрёстку."}]
+  }
+}
