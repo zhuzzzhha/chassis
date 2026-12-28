@@ -1,0 +1,150 @@
+{
+  "run": {
+    "ollama": "0.40.21",
+    "model": {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "modified_at": "2026-12-05T12:36:36.92832979+03:00",
+      "size": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    "method": "llm",
+    "split": "test",
+    "config": {
+      "ollama_url": "http://127.0.0.1:11434",
+      "interval_iou": 0.5,
+      "llm": {
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "seed": 42,
+        "examples": 3,
+        "repairs": 2,
+        "timeout_seconds": 180
+      }
+    },
+    "data_sha256": {
+      "few_shot_pool": "acae52909a424d4cda3cd5e011d72679cee70380b5758dfe1cf8ce55db12fe4b",
+      "dev": "bf91ddd51c1eb3e8feba089153b4f0ee39f821cb8daae56a7e4351d9aca38edc",
+      "test": "9625549637cc8b8c41888af5ca12774d63273fb5d6ddb04f44a1a271d9215419"
+    },
+    "scope_sha256": "2c16e0f0bda98581b5ca379bfd9078f8f97d4e12037f5ae2a6d5a40b700fc77b",
+    "platform": "macOS-15.7.9-arm64-arm-64bit-Mach-O",
+    "python": "3.14.4",
+    "runtime_model": {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "size": 4755397016,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-06T12:29:05.377152+03:00",
+      "size_vram": 4755397016,
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  },
+  "metrics": {
+    "requests": 12,
+    "corpus_requests": 8,
+    "status_counts": {
+      "valid": 6,
+      "invalid": 2,
+      "unsupported_scenario": 3,
+      "needs_clarification": 1
+    },
+    "corpus_valid_rate": 0.625,
+    "schema_valid_rate_given_generation": 1.0,
+    "internally_consistent_rate_given_generation": 0.875,
+    "attributes": {
+      "overall": {
+        "reference": 65,
+        "predicted": 42,
+        "matched": 31,
+        "precision": 0.7380952380952381,
+        "recall": 0.47692307692307695,
+        "f1": 0.5794392523364486
+      },
+      "environment": {
+        "reference": 1,
+        "predicted": 0,
+        "matched": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "actors": {
+        "reference": 17,
+        "predicted": 12,
+        "matched": 10,
+        "precision": 0.8333333333333334,
+        "recall": 0.5882352941176471,
+        "f1": 0.6896551724137931
+      },
+      "maneuvers": {
+        "reference": 11,
+        "predicted": 7,
+        "matched": 6,
+        "precision": 0.8571428571428571,
+        "recall": 0.5454545454545454,
+        "f1": 0.6666666666666666
+      },
+      "interactions": {
+        "reference": 36,
+        "predicted": 23,
+        "matched": 15,
+        "precision": 0.6521739130434783,
+        "recall": 0.4166666666666667,
+        "f1": 0.5084745762711864
+      }
+    },
+    "paraphrase_pairs": 1,
+    "paraphrase_agreement": 0.0,
+    "scope": {
+      "requests": 4,
+      "supported": 1,
+      "unsupported": 2,
+      "needs_clarification": 1,
+      "refusal_precision": 1.0,
+      "refusal_recall": 1.0,
+      "false_refusal_rate": 0.0,
+      "supported_valid_rate": 1.0,
+      "missed_refusals_with_valid_dsl": 0,
+      "clarification_recall": 1.0
+    },
+    "initially_invalid_llm_outputs": 8,
+    "repair_success_rate": 0.75,
+    "mean_repairs_per_generated_request": 1.25,
+    "latency_seconds": {
+      "median": 20.059633354016114,
+      "p95": 67.49110876282211,
+      "llm_requests_median": 27.325401728972793,
+      "first_generation_median": 19.043982146016788
+    },
+    "generated_tokens": 4603
+  }
+}
