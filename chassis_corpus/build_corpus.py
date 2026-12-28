@@ -83,6 +83,13 @@ for i,r in enumerate(rows,1):
     records.append(base)
     if r['paraphrase']:
         alt=base.copy();alt['request_id']=f'req_{i:03d}_b';alt['text']=r['paraphrase'];alt['source_type']='synthetic_paraphrase';records.append(alt)
+# Keep the equivalent left-turn requests in the original few-shot example's group.
+records_by_id = {record['request_id']: record for record in records}
+canonical = records_by_id['req_026_a']
+duplicate = records_by_id['req_031_a']
+assert duplicate['reference_dsl'] == canonical['reference_dsl']
+for key in ('scenario_group_id', 'paraphrase_group_id', 'scenario_class', 'split'):
+    duplicate[key] = canonical[key]
 # Fix self-reference trigger example to reference ego, intentionally documented correction from semantic check.
 for rec in records:
     if rec['scenario_group_id']=='group_018':
@@ -92,16 +99,19 @@ for rec in records:
 # Additional metadata: avoid false provenance: remains {} pending spans.
 # Ensure syntactic and referential validation and splits separated.
 ids=set(); groupsplits=collections.defaultdict(set)
+reference_splits=collections.defaultdict(set)
 for r in records:
     assert r['request_id'] not in ids;ids.add(r['request_id'])
     groupsplits[r['scenario_group_id']].add(r['split'])
     d=r['reference_dsl'];assert d['operation']=='add' and d['actors']
+    reference_splits[json.dumps(d, sort_keys=True)].add(r['split'])
     actor_ids=[a['id'] for a in d['actors']]; assert len(set(actor_ids))==len(actor_ids)
     for a in d['actors']:
         for ref in [a.get('placement',{}).get('reference_actor'),a.get('trigger',{}).get('reference_actor')]:
             assert ref is None or ref=='ego' or ref in actor_ids,(r['request_id'],ref)
         if 'speed_mps' in a: assert len(a['speed_mps'])==2 and 0<=a['speed_mps'][0]<=a['speed_mps'][1]
 assert all(len(v)==1 for v in groupsplits.values())
+assert all(len(v)==1 for v in reference_splits.values())
 (P/'data').mkdir(exist_ok=True)
 with (P/'data'/'scenarios.jsonl').open('w',encoding='utf-8') as f:
     for r in records:f.write(json.dumps(r,ensure_ascii=False)+'\n')

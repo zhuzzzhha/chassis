@@ -42,6 +42,9 @@ def load_corpus():
                 group = (key, row[key])
                 if groups.setdefault(group, split) != split:
                     raise ValueError(f"Группа пересекает сплиты: {group}")
+            reference = ("reference_dsl", json.dumps(row["reference_dsl"], sort_keys=True))
+            if groups.setdefault(reference, split) != split:
+                raise ValueError(f"Эталонный DSL пересекает сплиты: {request_id}")
             row["text"] = unicodedata.normalize("NFC", row["text"]).strip()
             if not row["text"]:
                 raise ValueError(f"Пустой запрос: {request_id}")
@@ -88,7 +91,7 @@ def predict_row(row, pool, model):
 
 def main():
     parser = argparse.ArgumentParser(description="Сравнение бейзлайна и few-shot LLM.")
-    parser.add_argument("--model", choices=("baseline", "llm"), required=True)
+    parser.add_argument("--model", choices=("baseline", "zero-shot", "llm"), required=True)
     parser.add_argument("--split", choices=("dev", "test"), required=True)
     parser.add_argument("--config", type=Path, default=ROOT / "experiments/config.yaml")
     parser.add_argument("--output", type=Path, required=True)
@@ -98,7 +101,9 @@ def main():
     scope_path = ROOT / "experiments/scope_cases.yaml"
     scope_content = scope_path.read_bytes()
     challenge = yaml.safe_load(scope_content)[args.split]
-    model = Ollama(settings["ollama_url"], settings["llm"]) if args.model == "llm" else None
+    if args.model == "zero-shot":
+        settings["llm"].update(examples=0, repairs=0)
+    model = Ollama(settings["ollama_url"], settings["llm"]) if args.model != "baseline" else None
     metadata = model.metadata() if model else {}
     args.output.mkdir(parents=True, exist_ok=True)
     metadata.update(
