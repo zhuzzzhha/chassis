@@ -118,9 +118,38 @@
 }
 ```
 
-## Использование (планируемый интерфейс)
+## Инференс
 
-Для интерактивной работы предусмотрен CLI, для автоматических вызовов — Python API.
+Установите зависимости проекта через `uv sync`. Для локальной проверки без весов Ollama доступны CLI и HTTP в режиме на правилах.
+
+```bash
+uv run python -m inference --backend baseline predict 'Пешеход бежит через дорогу вне перехода справа налево'
+uv run python -m inference --backend baseline serve
+```
+
+В другом терминале отправьте запрос.
+
+```bash
+curl -sS http://127.0.0.1:8080/health
+curl -sS http://127.0.0.1:8080/v1/scenarios \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Пешеход бежит через дорогу вне перехода справа налево"}'
+```
+
+Для few-shot генерации запустите Ollama внутри контура и загрузите модель из `experiments/config-local.yaml` согласно [инструкции эксперимента](experiments/README.md). Запустите `uv run python -m inference serve`. При использовании другого профиля задайте `--config путь/к/конфигу.yaml` перед подкомандой.
+
+Python API можно вызвать без HTTP.
+
+```python
+from inference import ScenarioAuthor
+
+author = ScenarioAuthor(backend="baseline")
+result = author.generate("Пешеход бежит через дорогу вне перехода справа налево")
+if result["status"] == "valid":
+    print(result["dsl"])
+```
+
+Контракт, схема развёртывания и результаты нагрузочного теста описаны в разделе [«Внедрение»](docs/ml_system_design_doc.md#4-внедрение).
 
 ## Обучение и валидация моделей
 
